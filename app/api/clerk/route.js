@@ -15,7 +15,7 @@ export async function POST(req){
 
      // Get the payload and verify it
 
-     const payload = await req.json();
+     const payload = await req.text();
      const body = JSON.stringify(payload);
      const {data, type} = wh.verify(body, svixHeaders)
 
@@ -46,6 +46,7 @@ export async function POST(req){
                break;
      }
 
-     return NextRequest.json({message: "Event received"});
+     return NextResponse.json({message: "Event received"});
 } 
 
+// 18(req.json to req.text) 49(NextRequest to NextResponse)
