@@ -2,7 +2,7 @@ import {Webhook} from "svix";
 import connectDB from "@/config/db";
 import User from "@/models/User";
 import { headers } from "next/headers";
-import { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
 export async function POST(req){
      const wh = new Webhook(process.env.SIGNING_SECRET)
@@ -14,9 +14,10 @@ export async function POST(req){
      };
 
      // Get the payload and verify it
+     // changes at line 5-nextRequest to nextResponse line 19 - change payload to body, removed line 20
 
-     const payload = await req.text();
-     const body = JSON.stringify(payload);
+     const body = await req.text();
+    // const body = JSON.stringify(payload);
      const {data, type} = wh.verify(body, svixHeaders)
 
      // Prepare the user data to be saved in the database
