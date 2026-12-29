@@ -14,11 +14,13 @@ export async function POST(req){
      };
 
      // Get the payload and verify it
-     // changes at line 5-nextRequest to nextResponse line 19 - change payload to body, removed line 20
+     // changes at line 5-nextRequest to nextResponse line 19 - change payload to body, removed line 20 added line 22 and 23
 
      const body = await req.text();
     // const body = JSON.stringify(payload);
-     const {data, type} = wh.verify(body, svixHeaders)
+    // const {data, type} = wh.verify(body, svixHeaders)
+    wh.verify(body, svixHeaders);
+    const { data, type } = JSON.parse(body);
 
      // Prepare the user data to be saved in the database
      const userData = {
